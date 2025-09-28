@@ -1,3 +1,5 @@
+(1) Introduction
+
 This is the benchmark case for a 3km simulation. The simulation area of the WRF model is primarily located between 80E-130E and 15N-55N, which covers most of the East Asia.
 Files for benchmarking were created with WPSV4.3.1. And they can be used with any V4* WRF code.
 
@@ -10,21 +12,22 @@ https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels?tab=o
 The benchmark test was completed for both an OneAPI/ifx and GNU/gfortran build of WRF. 
 
 
----------------------------------------------------------------------------------------------
-Included files:
-namelist.input - set up to run the 6 hour simulation
-namelist.wps - the namelist used for the WPS processes
-diffwrf.py - script to compare two wrfout files
+(2) Input Files
+
+The benchmark test include the following files:
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+File name                               | Usage                                    | Site
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+namelist.input                          | set up to run the 6 hour simulation      | this page
+namelist.wps                            | the namelist used for the WPS processes  | this page
+diffwrf.py                              | script to compare two wrfout files       | this page
+met_em.d01.2024-06-17_00_00_00.nc       | input files for the real program         | https://huggingface.co/datasets/Benchmark-research/wrf-benchmark-eastasia3km/tree/main
+met_em.d01.2024-06-17_03_00_00.nc       | input files for the real program         | same as above 
+met_em.d01.2024-06-17_06_00_00.nc       | input files for the real program         | same as above
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
----------------------------------------------------------------------------------------------
-Input files:
-met_em*nc - met_em*nc are input files for the real program, and the real program will generate wrfinput_d01 and wrfbdy_d01 for wrf.exe program to run
-
-Download link: https://huggingface.co/datasets/Benchmark-research/wrf-benchmark-eastasia3km/tree/main
-
----------------------------------------------------------------------------------------------
-HOW TO RUN
+(3) HOW TO RUN
 
 Either build the code with OneAPI or GNU.
 Make sure the following files are in the test/em_real directory: met_em*nc, and namelist.input.
@@ -32,8 +35,7 @@ Run real.exe first to generate wrfinput_d01 and wrfbdy_d01. After the successful
 When the simulation completes, there should be several wrfout_d01* files.
 
 
----------------------------------------------------------------------------------------------
-HOW TO COMPARE OUTPUT
+(4) HOW TO COMPARE OUTPUT
 
 Make sure python is installed on the system.
 Issue the command:
